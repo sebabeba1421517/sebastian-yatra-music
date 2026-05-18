@@ -139,12 +139,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;display:fl
 .song-row:hover .song-name,.song-row.playing .song-name{color:var(--gold)}
 .song-dur{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 
-/* QUOTE */
+/* FRASES EXCLUSIVAS (SEBASTIAN YATRA & DEDICATORIA PERSONALIZADA) */
 .quote-wrap{padding:100px 10%;text-align:center;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
 .q-mark{font-family:'Cormorant Garamond',serif;font-size:180px;line-height:.4;color:rgba(212,168,67,.05);display:block;margin-bottom:36px}
 .q-text{font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,44px);font-weight:300;font-style:italic;line-height:1.5;color:var(--cream);max-width:850px;margin:0 auto}
 .q-text strong{color:var(--gold2);font-style:normal;font-weight:600}
 .q-attr{margin-top:32px;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--muted)}
+
+.personal-dedication-wrap {
+  padding: 90px 12%;
+  text-align: center;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+}
+.p-dedication-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3.5vw, 48px);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, var(--cream) 30%, var(--gold2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  max-width: 950px;
+  margin: 0 auto;
+  text-transform: uppercase;
+}
 
 /* FOOTER */
 footer{padding:60px 5% 100px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)}
@@ -189,7 +210,7 @@ footer{padding:60px 5% 100px;display:flex;align-items:center;justify-content:spa
 .p-track{
   flex:1;
   height:4px;
-  background:rgba(255,255,255,.08);
+  background:rgba(255,255,255,.12);
   border-radius:4px;
   cursor:none;
   position:relative;
@@ -218,7 +239,7 @@ footer{padding:60px 5% 100px;display:flex;align-items:center;justify-content:spa
 }
 
 .p-vol{display:flex;align-items:center;gap:10px}
-.vol-sl{-webkit-appearance:none;width:80px;height:3px;background:rgba(255,255,255,.12);border-radius:2px;outline:none;cursor:none}
+.vol-sl{-webkit-appearance:none;appearance:none;width:80px;height:3px;background:rgba(255,255,255,.12);border-radius:2px;outline:none;cursor:none}
 .vol-sl::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;background:var(--gold);border-radius:50%}
 
 /* MOTOR DE LA API DE IFRAME CONTROLADORA OCULTA */
@@ -296,6 +317,12 @@ footer{padding:60px 5% 100px;display:flex;align-items:center;justify-content:spa
   <p class="q-attr">— Sebastián Yatra</p>
 </div>
 
+<div class="personal-dedication-wrap reveal">
+  <p class="p-dedication-text">
+    "CUANDO SUENE SEBASTIÁN YATRA, ENCUÉNTRAME EN CADA VERSO Y EN CADA PALABRA"
+  </p>
+</div>
+
 <footer>
   <div class="ft-logo">SY</div>
   <p class="ft-copy">Fan Page · Hecho con amor · 2026</p>
@@ -340,7 +367,6 @@ footer{padding:60px 5% 100px;display:flex;align-items:center;justify-content:spa
 </div>
 
 <script>
-// BASE DE DATOS MEJORADA CON LAS 10 MEJORES CANCIONES DE SEBASTIÁN YATRA AUTORIZADAS PARA EMBED
 const ALBUMS = {
   baladas: {
     name: 'Baladas Románticas',
@@ -350,7 +376,7 @@ const ALBUMS = {
     songs: [
       {t:'No Hay Nadie Más', d:'3:19', src:'https://www.youtube.com/watch?v=sD9_l3oDOag'},
       {t:'Un Año (junto a Reik)', d:'3:52', src:'https://www.youtube.com/watch?v=ghAvJMxE1qo'},
-      {t:'Cómo Mirarte', d:'3:48', src:'https://www.youtube.com/watch?v=lsbqH5bJURc'}, // ID Oficial Correcto
+      {t:'Cómo Mirarte', d:'3:48', src:'https://www.youtube.com/watch?v=lsbqH5bJURc'}, 
       {t:'Devuélveme El Corazón', d:'4:03', src:'https://www.youtube.com/watch?v=EzUYwXNUlkM'},
       {t:'Vuelve (junto a Beret)', d:'3:44', src:'https://www.youtube.com/watch?v=dNa5gs24gis'}
     ]
@@ -361,7 +387,7 @@ const ALBUMS = {
     meta: 'Energía latina · Éxitos de discoteca',
     color: '#C45070',
     songs: [
-      {t:'Traicionera', d:'3:49', src:'https://www.youtube.com/watch?v=NE3IkFadCHM'}, // ID Oficial Correcto
+      {t:'Traicionera', d:'3:49', src:'https://www.youtube.com/watch?v=NE3IkFadCHM'}, 
       {t:'Chica Ideal (junto a Guaynaa)', d:'3:10', src:'https://www.youtube.com/watch?v=t_Fi3J4UTlg'},
       {t:'Pareja del Año (junto a Myke Towers)', d:'3:28', src:'https://www.youtube.com/watch?v=ECSjNFUJYAI'},
       {t:'Tacones Rojos', d:'3:17', src:'https://www.youtube.com/watch?v=Qz9gmiLBVFA'},
@@ -458,7 +484,6 @@ function onPlayerReady(event) {
   ytPlayer.setVolume(parseInt(currentVolume));
 }
 
-// Monitoreo de estados nativos mediante WebSocket API
 function onPlayerStateChange(event) {
   if (event.data === YT.PlayerState.PLAYING) {
     setPlayingState(true);
@@ -494,7 +519,6 @@ function playSong(categoryKey, index) {
   document.getElementById('p-album').textContent = ALBUMS[categoryKey].name;
   document.getElementById(`track-title-${categoryKey}`).textContent = song.t;
 
-  // Ajuste estético dinámico de la Seekbar según la categoría seleccionada
   document.getElementById('p-fill').style.background = ALBUMS[categoryKey].color;
 
   const videoId = getYoutubeId(song.src);
@@ -563,7 +587,6 @@ function clearActive() {
   });
 }
 
-// ─── REGISTRO DE SEGUIMIENTO TEMPORAL DE PROGRESO ───
 function trackProgress() {
   clearInterval(progressUpdateInterval);
   progressUpdateInterval = setInterval(() => {
@@ -586,6 +609,7 @@ function fmtTime(seconds) {
   return `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
 }
 
+// Control interactivo de adelanto y retraso al pulsar la Seekbar
 function seekClick(event) {
   if (!ytPlayer || !ytPlayer.getDuration) return;
   const trackBar = document.getElementById('track-bar');
@@ -605,6 +629,7 @@ function switchTab(key, btn) {
   document.querySelectorAll('.album-panel').forEach(panel => panel.classList.remove('active'));
   document.querySelectorAll('.album-tab').forEach(tab => tab.classList.remove('active'));
 
+  document.getElementById('panel-' + key).append;
   document.getElementById('panel-' + key).classList.add('active');
   btn.classList.add('active');
 }
